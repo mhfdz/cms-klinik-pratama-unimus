@@ -95,4 +95,12 @@
             </dl>
         </section>
     </div>
+
+    <section class="mt-8">
+        <div class="mb-4">
+            <h2 class="text-base font-semibold text-slate-900">Latest Activities</h2>
+            <p class="mt-1 text-sm text-slate-500">Aktivitas terbaru dari tim Humas.</p>
+        </div>
+        <x-admin.activity-log.timeline :activities="$latestActivities" empty-message="Belum ada aktivitas terbaru." />
+    </section>
 </x-app-layout>

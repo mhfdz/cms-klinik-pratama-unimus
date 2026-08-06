@@ -6,14 +6,16 @@ use App\Http\Requests\ContentFilterRequest;
 use App\Http\Requests\ContentRequest;
 use App\Models\Content;
 use App\Services\ContentService;
+use App\Services\ActivityLogService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 class ContentController extends Controller
 {
-    public function __construct(private readonly ContentService $contentService)
-    {
-    }
+    public function __construct(
+        private readonly ContentService $contentService,
+        private readonly ActivityLogService $activityLogService,
+    ) {}
 
     public function index(ContentFilterRequest $request): View
     {
@@ -41,7 +43,10 @@ class ContentController extends Controller
 
     public function show(Content $content): View
     {
-        return view('contents.show', compact('content'));
+        return view('contents.show', [
+            'content' => $content,
+            'activityLogs' => $this->activityLogService->forContent($content),
+        ]);
     }
 
     public function edit(Content $content): View

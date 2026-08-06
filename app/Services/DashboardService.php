@@ -9,6 +9,10 @@ use Illuminate\Database\Eloquent\Collection;
 
 class DashboardService
 {
+    public function __construct(private readonly ActivityLogService $activityLogService)
+    {
+    }
+
     /**
      * Get all data required by the administrative dashboard.
      *
@@ -42,6 +46,7 @@ class DashboardService
             'scheduledWorkflow' => ContentWorkflow::Scheduled->value,
             'mostUsedPlatform' => $this->mostUsedPlatform(),
             'mostCommonContentType' => $this->mostCommonContentType(),
+            'latestActivities' => $this->activityLogService->latest(),
         ];
     }
 
