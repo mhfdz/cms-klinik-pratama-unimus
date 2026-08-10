@@ -20,6 +20,8 @@
     },
     "dependencies": {
         "flowbite": "^4.0.2",
-        "flowbite-datepicker": "^2.0.0"
+        "flowbite-datepicker": "^2.0.0",
+        "fullcalendar": "^7.0.2",
+        "temporal-polyfill": "^1.0.3"
     }
 }
