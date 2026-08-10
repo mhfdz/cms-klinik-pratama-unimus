@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\ContentController;
 use App\Http\Controllers\ProfileController;
 
@@ -23,6 +24,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
+
+    Route::get('/calendar', [CalendarController::class, 'index'])
+        ->name('calendar.index');
+
+    Route::get('/calendar/events', [CalendarController::class, 'events'])
+        ->name('calendar.events');
 
     // Content Management (CRUD)
     Route::resource('contents', ContentController::class);

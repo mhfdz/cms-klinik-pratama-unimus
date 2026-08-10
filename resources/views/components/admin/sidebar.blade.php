@@ -41,6 +41,15 @@
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 3h7l3 3v15H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" /><path stroke-linecap="round" d="M9 12h6m-6 4h6M14 3v4h4" /></svg>
             Manajemen Konten
         </a>
+
+        <a href="{{ route('calendar.index') }}" @class([
+            'flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition',
+            'bg-white text-emerald-900 shadow-sm' => request()->routeIs('calendar.*'),
+            'text-emerald-100 hover:bg-white/10 hover:text-white' => !request()->routeIs('calendar.*'),
+        ])>
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path stroke-linecap="round" d="M16 3v4M8 3v4M3 10h18" /></svg>
+            Content Calendar
+        </a>
     </nav>
 
     <div class="border-t border-white/10 p-4">
