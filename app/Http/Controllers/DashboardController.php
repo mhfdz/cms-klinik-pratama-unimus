@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use App\Services\DashboardService;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -11,8 +13,11 @@ class DashboardController extends Controller
     {
     }
 
-    public function index(): View
+    public function index(Request $request): View
     {
-        return view('dashboard', $this->dashboardService->overview());
+        /** @var User $user */
+        $user = $request->user();
+
+        return view('dashboard', $this->dashboardService->overview($user));
     }
 }

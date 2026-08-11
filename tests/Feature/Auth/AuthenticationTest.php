@@ -14,7 +14,10 @@ class AuthenticationTest extends TestCase
     {
         $response = $this->get('/login');
 
-        $response->assertStatus(200);
+        $response->assertStatus(200)
+            ->assertSee('Klinik Pratama UNIMUS')
+            ->assertSee('Masuk ke workspace Anda')
+            ->assertSee('Tampilkan password');
     }
 
     public function test_users_can_authenticate_using_the_login_screen(): void
