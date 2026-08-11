@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\ContentController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 
 /*
@@ -33,6 +34,16 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Content Management (CRUD)
     Route::resource('contents', ContentController::class);
+
+    // Notification Center
+    Route::get('/notifications', [NotificationController::class, 'index'])
+        ->name('notifications.index');
+    Route::patch('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])
+        ->name('notifications.read-all');
+    Route::get('/notifications/{notification}/open', [NotificationController::class, 'open'])
+        ->name('notifications.open');
+    Route::patch('/notifications/{notification}/read', [NotificationController::class, 'markAsRead'])
+        ->name('notifications.read');
 
     // Profile
     Route::get('/profile', [ProfileController::class, 'edit'])
