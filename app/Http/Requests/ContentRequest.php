@@ -36,7 +36,7 @@ class ContentRequest extends FormRequest
             'upload_status' => ['required', Rule::in(Content::UPLOAD_STATUSES)],
             'posting_date' => ['required', 'date'],
             'posting_time' => ['nullable', 'date_format:H:i'],
-            'thumbnail' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'thumbnail' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
             'notes' => ['nullable', 'string'],
         ];
     }

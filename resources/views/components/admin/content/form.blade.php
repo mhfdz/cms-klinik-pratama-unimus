@@ -125,7 +125,7 @@
             <div>
                 <label for="thumbnail" class="text-sm font-semibold text-slate-700">Thumbnail</label>
                 <input id="thumbnail" name="thumbnail" type="file" accept="image/jpeg,image/png,image/webp" @change="preview = $event.target.files.length ? URL.createObjectURL($event.target.files[0]) : preview" class="mt-2 block w-full rounded-xl border border-slate-300 bg-white text-sm text-slate-600 file:mr-4 file:border-0 file:bg-emerald-50 file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-emerald-800 hover:file:bg-emerald-100" />
-                <p class="mt-2 text-xs text-slate-500">JPG, PNG, atau WEBP hingga 2 MB.</p>
+                <p class="mt-2 text-xs text-slate-500">JPG, PNG, atau WEBP hingga 10 MB.</p>
                 <x-input-error :messages="$errors->get('thumbnail')" class="mt-2" />
             </div>
 
