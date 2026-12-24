@@ -33,11 +33,16 @@ class ContentObserver
         $this->activityLogService->logUpdated($content, $oldValues, $newValues);
 
         if (isset($newValues['status'])) {
-            $this->notificationService->notifyWorkflowChanged(
-                $content,
-                ContentWorkflow::from($oldValues['status']),
-                ContentWorkflow::from($newValues['status']),
-            );
+            $oldWorkflow = ContentWorkflow::tryFrom((string) ($oldValues['status'] ?? ''));
+            $newWorkflow = ContentWorkflow::tryFrom((string) ($newValues['status'] ?? ''));
+
+            if ($oldWorkflow !== null && $newWorkflow !== null) {
+                $this->notificationService->notifyWorkflowChanged(
+                    $content,
+                    $oldWorkflow,
+                    $newWorkflow,
+                );
+            }
         }
     }
 

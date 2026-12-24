@@ -49,11 +49,12 @@ class ActivityLogService
         }
 
         if (isset($newValues['status'])) {
-            $this->logWorkflowChanged(
-                $content,
-                ContentWorkflow::from($oldValues['status']),
-                ContentWorkflow::from($newValues['status'])
-            );
+            $oldWorkflow = ContentWorkflow::tryFrom((string) ($oldValues['status'] ?? ''));
+            $newWorkflow = ContentWorkflow::tryFrom((string) ($newValues['status'] ?? ''));
+
+            if ($oldWorkflow !== null && $newWorkflow !== null) {
+                $this->logWorkflowChanged($content, $oldWorkflow, $newWorkflow);
+            }
         }
 
         if (isset($newValues['upload_status'])) {

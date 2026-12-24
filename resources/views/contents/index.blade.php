@@ -110,7 +110,7 @@
                                     </div>
                                 </td>
                                 <td class="px-6 py-4 text-slate-600">{{ $content->platform }}</td>
-                                <td class="px-6 py-4 text-slate-600">{{ $content->user->name }}</td>
+                                <td class="px-6 py-4 text-slate-600">{{ $content->user?->name ?? 'User tidak ditemukan' }}</td>
                                 <td class="px-6 py-4"><x-admin.content.status-badge :status="$content->status" /></td>
                                 <td class="px-6 py-4 text-slate-600">
                                     <span class="block font-medium text-slate-700">{{ $content->posting_date->translatedFormat('d M Y') }}</span>

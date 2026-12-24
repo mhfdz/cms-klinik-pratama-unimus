@@ -122,7 +122,13 @@
                 <x-input-error :messages="$errors->get('posting_time')" class="mt-2" />
             </div>
 
-            <div>
+            <div class="md:col-span-2">
+                <label for="post_url" class="text-sm font-semibold text-slate-700">Link Publikasi (Opsional)</label>
+                <input id="post_url" name="post_url" type="url" value="{{ old('post_url', $content?->post_url) }}" placeholder="https://instagram.com/p/..." class="mt-2 block w-full rounded-xl border-slate-300 text-sm shadow-sm focus:border-emerald-500 focus:ring-emerald-500" />
+                <x-input-error :messages="$errors->get('post_url')" class="mt-2" />
+            </div>
+
+            <div class="md:col-span-2">
                 <label for="thumbnail" class="text-sm font-semibold text-slate-700">Thumbnail</label>
                 <input id="thumbnail" name="thumbnail" type="file" accept="image/jpeg,image/png,image/webp" @change="preview = $event.target.files.length ? URL.createObjectURL($event.target.files[0]) : preview" class="mt-2 block w-full rounded-xl border border-slate-300 bg-white text-sm text-slate-600 file:mr-4 file:border-0 file:bg-emerald-50 file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-emerald-800 hover:file:bg-emerald-100" />
                 <p class="mt-2 text-xs text-slate-500">JPG, PNG, atau WEBP hingga 10 MB.</p>

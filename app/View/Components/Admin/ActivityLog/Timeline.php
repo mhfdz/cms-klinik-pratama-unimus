@@ -20,16 +20,20 @@ class Timeline extends Component
     public function __construct(Enumerable $activities, public string $emptyMessage = 'Belum ada aktivitas untuk ditampilkan.')
     {
         $this->items = $activities
-            ->map(fn ($activity): array => [
-                'userName' => $activity->user->name,
-                'userInitial' => Str::upper(Str::substr($activity->user->name, 0, 1)),
-                'action' => $activity->action,
-                'description' => $activity->description,
-                'relativeTime' => $activity->created_at->diffForHumans(),
-                'dateTime' => $activity->created_at->toIso8601String(),
-                'iconPath' => $activity->type->iconPath(),
-                'iconClasses' => $activity->type->iconClasses(),
-            ])
+            ->map(function ($activity): array {
+                $userName = $activity->user?->name ?? 'User tidak ditemukan';
+
+                return [
+                    'userName' => $userName,
+                    'userInitial' => Str::upper(Str::substr($userName, 0, 1)),
+                    'action' => $activity->action,
+                    'description' => $activity->description,
+                    'relativeTime' => $activity->created_at->diffForHumans(),
+                    'dateTime' => $activity->created_at->toIso8601String(),
+                    'iconPath' => $activity->type->iconPath(),
+                    'iconClasses' => $activity->type->iconClasses(),
+                ];
+            })
             ->all();
         $this->hasItems = $this->items !== [];
     }

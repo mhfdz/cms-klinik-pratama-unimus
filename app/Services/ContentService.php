@@ -82,7 +82,8 @@ class ContentService
      */
     public function create(array $data, ?UploadedFile $thumbnail = null): Content
     {
-        $data['status'] = ContentWorkflow::from($data['status'])->value;
+        $data['status'] = ContentWorkflow::tryFrom((string) ($data['status'] ?? ''))?->value
+            ?? ContentWorkflow::Idea->value;
 
         if ($thumbnail !== null) {
             $data['thumbnail'] = $this->storeThumbnail($thumbnail);
@@ -98,7 +99,9 @@ class ContentService
      */
     public function update(Content $content, array $data, ?UploadedFile $thumbnail = null): Content
     {
-        $data['status'] = ContentWorkflow::from($data['status'])->value;
+        $data['status'] = ContentWorkflow::tryFrom((string) ($data['status'] ?? ''))?->value
+            ?? $content->status?->value
+            ?? ContentWorkflow::Idea->value;
         $previousThumbnail = $content->thumbnail;
 
         if ($thumbnail !== null) {
@@ -132,9 +135,9 @@ class ContentService
     public function statusBadgeClasses(string|ContentWorkflow $status, string $type = 'workflow'): string
     {
         if ($type === 'workflow') {
-            $workflow = $status instanceof ContentWorkflow ? $status : ContentWorkflow::from($status);
+            $workflow = $status instanceof ContentWorkflow ? $status : ContentWorkflow::tryFrom((string) $status);
 
-            return $workflow->badgeClasses();
+            return $workflow?->badgeClasses() ?? 'bg-slate-100 text-slate-700 ring-slate-200';
         }
 
         $secondaryBadges = [

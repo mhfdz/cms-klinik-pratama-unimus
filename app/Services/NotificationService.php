@@ -85,6 +85,10 @@ class NotificationService
         ContentWorkflow $oldWorkflow,
         ContentWorkflow $newWorkflow,
     ): void {
+        if ($content->user === null) {
+            return;
+        }
+
         $this->createForUser(
             user: $content->user,
             content: $content,
@@ -114,6 +118,10 @@ class NotificationService
             ->whereDate('posting_date', $tomorrow)
             ->orderBy('id')
             ->each(function (Content $content) use ($tomorrow, &$generated): void {
+                if ($content->user === null) {
+                    return;
+                }
+
                 $generated += (int) $this->createReminder(
                     user: $content->user,
                     content: $content,
@@ -135,6 +143,10 @@ class NotificationService
             ->where('status', '!=', ContentWorkflow::Published->value)
             ->orderBy('id')
             ->each(function (Content $content) use ($today, &$generated): void {
+                if ($content->user === null) {
+                    return;
+                }
+
                 $generated += (int) $this->createReminder(
                     user: $content->user,
                     content: $content,
@@ -151,6 +163,10 @@ class NotificationService
             ->where('status', '!=', ContentWorkflow::Published->value)
             ->orderBy('id')
             ->each(function (Content $content) use ($today, &$generated): void {
+                if ($content->user === null) {
+                    return;
+                }
+
                 $generated += (int) $this->createReminder(
                     user: $content->user,
                     content: $content,
