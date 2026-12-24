@@ -7,6 +7,7 @@ use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\ContentController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\UserController;
 
 /*
 |--------------------------------------------------------------------------
@@ -34,6 +35,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Content Management (CRUD)
     Route::resource('contents', ContentController::class);
+
+    // User Management (Admin only)
+    Route::resource('users', UserController::class)->only(['index', 'create', 'store', 'destroy']);
 
     // Notification Center
     Route::get('/notifications', [NotificationController::class, 'index'])

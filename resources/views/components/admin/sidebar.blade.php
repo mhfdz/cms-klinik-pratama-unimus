@@ -184,6 +184,50 @@
 
             Kalender Konten
         </a>
+
+
+        {{-- Users (Admin only) --}}
+        @if (auth()->user()?->isAdmin())
+            <a
+                href="{{ route('users.index') }}"
+                @class([
+                    'group flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-semibold transition',
+                    'bg-emerald-50 text-emerald-800' => request()->routeIs('users.*'),
+                    'text-slate-600 hover:bg-emerald-50/70 hover:text-emerald-800' => !request()->routeIs('users.*'),
+                ])
+            >
+                <span
+                    @class([
+                        'flex h-9 w-9 items-center justify-center rounded-lg transition',
+                        'bg-white text-emerald-700 shadow-sm' => request()->routeIs('users.*'),
+                        'bg-slate-50 text-slate-500 group-hover:bg-white group-hover:text-emerald-700' => !request()->routeIs('users.*'),
+                    ])
+                >
+                    <svg
+                        class="h-5 w-5"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        aria-hidden="true"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"
+                        />
+                        <circle cx="9" cy="7" r="4" />
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
+                        />
+                    </svg>
+                </span>
+
+                Manajemen Pengguna
+            </a>
+        @endif
     </nav>
 
 
