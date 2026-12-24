@@ -2,7 +2,7 @@
     <x-slot name="title">Notifikasi</x-slot>
 
     <x-admin.page-header
-        eyebrow="Notification Center"
+        eyebrow="Pusat Notifikasi"
         title="Notifikasi"
         description="Pengingat jadwal, deadline, dan perubahan workflow konten Anda."
     >

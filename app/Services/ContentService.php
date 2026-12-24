@@ -9,6 +9,7 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 
 class ContentService
 {
@@ -99,9 +100,31 @@ class ContentService
      */
     public function update(Content $content, array $data, ?UploadedFile $thumbnail = null): Content
     {
-        $data['status'] = ContentWorkflow::tryFrom((string) ($data['status'] ?? ''))?->value
-            ?? $content->status?->value
-            ?? ContentWorkflow::Idea->value;
+        $targetWorkflow = ContentWorkflow::tryFrom((string) ($data['status'] ?? ''));
+
+        if ($targetWorkflow === null) {
+            throw ValidationException::withMessages([
+                'status' => 'Status workflow yang dipilih tidak valid.',
+            ]);
+        }
+
+        if ($content->status !== null && ! $content->status->canTransitionTo($targetWorkflow)) {
+            $allowed = implode(', ', array_map(
+                fn (ContentWorkflow $workflow): string => $workflow->value,
+                $content->status->allowedTransitions()
+            ));
+
+            throw ValidationException::withMessages([
+                'status' => sprintf(
+                    'Transisi status dari %s ke %s tidak diizinkan. Pilihan yang tersedia: %s.',
+                    $content->status->value,
+                    $targetWorkflow->value,
+                    $allowed
+                ),
+            ]);
+        }
+
+        $data['status'] = $targetWorkflow->value;
         $previousThumbnail = $content->thumbnail;
 
         if ($thumbnail !== null) {

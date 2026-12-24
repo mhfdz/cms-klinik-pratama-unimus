@@ -2,7 +2,7 @@
     <x-slot name="title">{{ $content->title }}</x-slot>
 
     <x-admin.page-header
-        eyebrow="Content Management"
+        eyebrow="Manajemen Konten"
         :title="$content->title"
         description="Detail materi komunikasi dan status produksinya."
     >
@@ -102,7 +102,7 @@
 
     <section class="mt-6">
         <div class="mb-4">
-            <h2 class="text-base font-semibold text-slate-900">Activity History</h2>
+            <h2 class="text-base font-semibold text-slate-900">Riwayat Aktivitas</h2>
             <p class="mt-1 text-sm text-slate-500">Riwayat perubahan konten, terbaru terlebih dahulu.</p>
         </div>
         <x-admin.activity-log.timeline :activities="$activityLogs" empty-message="Belum ada aktivitas untuk konten ini." />

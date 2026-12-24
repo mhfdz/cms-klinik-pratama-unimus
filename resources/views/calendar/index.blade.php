@@ -1,15 +1,15 @@
 <x-app-layout>
-    <x-slot name="title">Content Calendar</x-slot>
+    <x-slot name="title">Kalender Konten</x-slot>
 
     <x-admin.page-header
-        eyebrow="Content Planning"
-        title="Content Calendar"
+        eyebrow="Perencanaan Konten"
+        title="Kalender Konten"
         description="Rencanakan dan pantau jadwal publikasi komunikasi Klinik Pratama UNIMUS."
     >
         <x-slot name="actions">
             <a href="{{ route('contents.create') }}" class="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2">
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14m-7-7h14" /></svg>
-                New Content
+                Konten Baru
             </a>
         </x-slot>
     </x-admin.page-header>
@@ -52,9 +52,9 @@
         </section>
 
         <aside class="space-y-5">
-            <x-admin.calendar.sidebar-section title="Today's Posts" :items="$calendarSummary['todayPosts']" empty-message="Tidak ada posting untuk hari ini." />
-            <x-admin.calendar.sidebar-section title="Upcoming This Week" :items="$calendarSummary['upcomingThisWeek']" empty-message="Tidak ada jadwal posting minggu ini." />
-            <x-admin.calendar.sidebar-section title="Overdue Contents" :items="$calendarSummary['overdueContents']" empty-message="Tidak ada konten yang melewati jadwal." />
+            <x-admin.calendar.sidebar-section title="Posting Hari Ini" :items="$calendarSummary['todayPosts']" empty-message="Tidak ada posting untuk hari ini." />
+            <x-admin.calendar.sidebar-section title="Mendatang Minggu Ini" :items="$calendarSummary['upcomingThisWeek']" empty-message="Tidak ada jadwal posting minggu ini." />
+            <x-admin.calendar.sidebar-section title="Konten Terlambat" :items="$calendarSummary['overdueContents']" empty-message="Tidak ada konten yang melewati jadwal." />
         </aside>
     </div>
 </x-app-layout>

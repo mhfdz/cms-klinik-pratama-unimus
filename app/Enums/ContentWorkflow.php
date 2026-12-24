@@ -13,6 +13,28 @@ enum ContentWorkflow: string
     case Scheduled = 'Scheduled';
     case Published = 'Published';
 
+    /**
+     * @return array<int, self>
+     */
+    public function allowedTransitions(): array
+    {
+        return match ($this) {
+            self::Idea => [self::Draft, self::Design],
+            self::Draft => [self::Idea, self::Design, self::Review],
+            self::Design => [self::Draft, self::Review, self::Revision],
+            self::Review => [self::Design, self::Revision, self::ReadyUpload],
+            self::Revision => [self::Design, self::Review],
+            self::ReadyUpload => [self::Revision, self::Scheduled, self::Published],
+            self::Scheduled => [self::Revision, self::ReadyUpload, self::Published],
+            self::Published => [self::Revision, self::Scheduled],
+        };
+    }
+
+    public function canTransitionTo(self $target): bool
+    {
+        return $this === $target || in_array($target, $this->allowedTransitions(), true);
+    }
+
     public function badgeClasses(): string
     {
         return match ($this) {

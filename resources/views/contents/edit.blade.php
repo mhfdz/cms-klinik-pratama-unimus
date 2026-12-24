@@ -2,7 +2,7 @@
     <x-slot name="title">Ubah Konten</x-slot>
 
     <x-admin.page-header
-        eyebrow="Content Management"
+        eyebrow="Manajemen Konten"
         title="Ubah konten"
         description="Perbarui detail produksi dan jadwal publikasi konten."
     >

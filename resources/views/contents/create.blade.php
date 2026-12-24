@@ -2,7 +2,7 @@
     <x-slot name="title">Tambah Konten</x-slot>
 
     <x-admin.page-header
-        eyebrow="Content Management"
+        eyebrow="Manajemen Konten"
         title="Tambah konten"
         description="Buat materi komunikasi baru untuk Klinik Pratama UNIMUS."
     >

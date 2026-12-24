@@ -75,6 +75,13 @@ class ActivityLogService
             type: ActivityType::Content,
             action: 'Deleted Content',
             description: sprintf('deleted "%s"', $content->title),
+            oldValues: [
+                'title' => $content->title,
+                'platform' => $content->platform,
+                'status' => $content->status?->value,
+                'user_id' => $content->user_id,
+                'posting_date' => $content->posting_date?->toDateString(),
+            ],
         );
     }
 

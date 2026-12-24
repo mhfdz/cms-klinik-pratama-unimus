@@ -99,7 +99,7 @@
                 </svg>
             </span>
 
-            Dashboard
+            Dasbor
         </a>
 
 
@@ -182,7 +182,7 @@
                 </svg>
             </span>
 
-            Content Calendar
+            Kalender Konten
         </a>
     </nav>
 

@@ -2,7 +2,7 @@
     <x-slot name="title">Manajemen Konten</x-slot>
 
     <x-admin.page-header
-        eyebrow="Content Management"
+        eyebrow="Manajemen Konten"
         title="Manajemen konten"
         description="Pantau dan kelola seluruh materi komunikasi Klinik Pratama UNIMUS."
     >
