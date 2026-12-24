@@ -38,6 +38,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // User Management (Admin only)
     Route::resource('users', UserController::class)->only(['index', 'create', 'store', 'destroy']);
+    Route::patch('/users/{user}/toggle-backup', [UserController::class, 'toggleBackupAdmin'])
+        ->name('users.toggle-backup');
 
     // Notification Center
     Route::get('/notifications', [NotificationController::class, 'index'])

@@ -51,8 +51,22 @@ class UserController extends Controller
     {
         $this->ensureAdmin();
 
-        if ($user->id === 1 || $user->id === auth()->id()) {
+        $actor = auth()->user();
+
+        if ($user->isSuperAdmin() || $user->id === $actor?->id) {
             return back()->with('error', 'Akun admin utama atau akun yang sedang digunakan tidak dapat dihapus.');
+        }
+
+        if (! $actor?->isSuperAdmin() && $user->isBackupAdmin()) {
+            return back()->with('error', 'Admin Backup tidak dapat menghapus sesama Admin Backup.');
+        }
+
+        if ($user->isBackupAdmin()) {
+            $remaining = array_values(array_filter(
+                User::backupAdminIds(),
+                fn (int $id): bool => $id !== $user->id
+            ));
+            User::saveBackupAdminIds($remaining);
         }
 
         $name = $user->name;
@@ -60,6 +74,29 @@ class UserController extends Controller
 
         return to_route('users.index')
             ->with('success', sprintf('Akun "%s" berhasil dihapus.', $name));
+    }
+
+    public function toggleBackupAdmin(User $user): RedirectResponse
+    {
+        abort_unless(auth()->user()?->isSuperAdmin(), 403);
+
+        if ($user->isSuperAdmin()) {
+            return back()->with('error', 'Status Admin Utama tidak dapat diubah.');
+        }
+
+        $ids = User::backupAdminIds();
+
+        if (in_array($user->id, $ids, true)) {
+            $ids = array_values(array_filter($ids, fn (int $id): bool => $id !== $user->id));
+            $message = sprintf('Akses Admin Backup untuk "%s" berhasil dicabut.', $user->name);
+        } else {
+            $ids[] = $user->id;
+            $message = sprintf('"%s" berhasil ditunjuk sebagai Admin Backup.', $user->name);
+        }
+
+        User::saveBackupAdminIds($ids);
+
+        return to_route('users.index')->with('success', $message);
     }
 
     private function ensureAdmin(): void

@@ -55,9 +55,13 @@
                                 </div>
                             </td>
                             <td class="px-6 py-4">
-                                @if ($user->isAdmin())
+                                @if ($user->isSuperAdmin())
                                     <span class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-200">
                                         Admin Utama
+                                    </span>
+                                @elseif ($user->isBackupAdmin())
+                                    <span class="inline-flex items-center rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-200">
+                                        Admin Backup
                                     </span>
                                 @else
                                     <span class="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 ring-1 ring-inset ring-slate-200">
@@ -82,30 +86,55 @@
                                 {{ $user->created_at?->translatedFormat('d M Y') ?? '—' }}
                             </td>
                             <td class="px-6 py-4 text-right">
-                                @if ($user->id !== 1 && $user->id !== auth()->id())
-                                    <div x-data="{ confirmDelete: false }" class="inline-flex">
-                                        <button type="button" @click="confirmDelete = true" class="text-sm font-semibold text-rose-600 transition hover:text-rose-700">
-                                            Hapus
-                                        </button>
+                                @php
+                                    $actor = auth()->user();
+                                    $canDelete = ! $user->isSuperAdmin()
+                                        && $user->id !== $actor?->id
+                                        && ($actor?->isSuperAdmin() || ! $user->isBackupAdmin());
+                                @endphp
 
-                                        <div x-show="confirmDelete" x-cloak @keydown.escape.window="confirmDelete = false" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 text-left backdrop-blur-sm" role="dialog" aria-modal="true">
-                                            <div @click.outside="confirmDelete = false" class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
-                                                <h3 class="text-base font-semibold text-slate-900">Hapus akun pengguna?</h3>
-                                                <p class="mt-2 text-sm leading-6 text-slate-600">Akun <span class="font-semibold text-slate-800">{{ $user->name }}</span> ({{ $user->email }}) akan dihapus dan tidak dapat digunakan untuk login lagi.</p>
-                                                <div class="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-                                                    <button type="button" @click="confirmDelete = false" class="inline-flex justify-center rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">Batal</button>
-                                                    <form method="POST" action="{{ route('users.destroy', $user) }}">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button type="submit" class="inline-flex w-full justify-center rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-rose-700">Ya, Hapus</button>
-                                                    </form>
+                                <div class="flex items-center justify-end gap-3">
+                                    @if ($actor?->isSuperAdmin() && ! $user->isSuperAdmin())
+                                        <form method="POST" action="{{ route('users.toggle-backup', $user) }}">
+                                            @csrf
+                                            @method('PATCH')
+                                            @if ($user->isBackupAdmin())
+                                                <button type="submit" class="rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800 transition hover:bg-amber-100">
+                                                    Cabut Backup
+                                                </button>
+                                            @else
+                                                <button type="submit" class="rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100">
+                                                    Jadikan Admin Backup
+                                                </button>
+                                            @endif
+                                        </form>
+                                    @endif
+
+                                    @if ($canDelete)
+                                        <div x-data="{ confirmDelete: false }" class="inline-flex">
+                                            <button type="button" @click="confirmDelete = true" class="text-sm font-semibold text-rose-600 transition hover:text-rose-700">
+                                                Hapus
+                                            </button>
+
+                                            <div x-show="confirmDelete" x-cloak @keydown.escape.window="confirmDelete = false" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 text-left backdrop-blur-sm" role="dialog" aria-modal="true">
+                                                <div @click.outside="confirmDelete = false" class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+                                                    <h3 class="text-base font-semibold text-slate-900">Hapus akun pengguna?</h3>
+                                                    <p class="mt-2 text-sm leading-6 text-slate-600">Akun <span class="font-semibold text-slate-800">{{ $user->name }}</span> ({{ $user->email }}) akan dihapus dan tidak dapat digunakan untuk login lagi.</p>
+                                                    <div class="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+                                                        <button type="button" @click="confirmDelete = false" class="inline-flex justify-center rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">Batal</button>
+                                                        <form method="POST" action="{{ route('users.destroy', $user) }}">
+                                                            @csrf
+                                                            @method('DELETE')
+                                                            <button type="submit" class="inline-flex w-full justify-center rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-rose-700">Ya, Hapus</button>
+                                                        </form>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                @else
-                                    <span class="text-xs font-medium text-slate-400">Dilindungi</span>
-                                @endif
+                                    @else
+                                        <span class="text-xs font-medium text-slate-400">Dilindungi</span>
+                                    @endif
+                                </div>
                             </td>
                         </tr>
                     @endforeach
